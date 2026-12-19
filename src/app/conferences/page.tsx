@@ -62,9 +62,6 @@ const recentConferences: FeaturedConference[] = [
     status: "Invited Speaker",
     iconName: "globe",
   },
-];
-
-const upcomingConferences: FeaturedConference[] = [
   {
     id: "fc-icnaao-2026",
     shortName: "ICNAAO 2026",
@@ -72,9 +69,12 @@ const upcomingConferences: FeaturedConference[] = [
     date: "December 14-16, 2026",
     location: "KMUTT, Bangkok, Thailand",
     link: "https://icnaao2026.github.io/",
-    status: "Attending",
+    status: "Attended",
     iconName: "bookOpen",
   },
+];
+
+const upcomingConferences: FeaturedConference[] = [
   {
     id: "fc-icwana-2027",
     shortName: "ICWANA 2027",
@@ -167,7 +167,9 @@ export default function ConferencesPage() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto mb-24">
+        <div className={`grid grid-cols-1 gap-6 mx-auto mb-24 ${
+          upcomingConferences.length > 1 ? "sm:grid-cols-2 max-w-3xl" : "max-w-md"
+        }`}>
           {upcomingConferences.map((fc) => (
             <FeaturedCard key={fc.id} fc={fc} />
           ))}
